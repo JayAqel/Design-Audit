@@ -1,9 +1,10 @@
 # Stroom UX/UI Audit
 
 A free skill for Claude. Give it a URL, a screenshot, or a Figma frame — of one screen or a
-whole multi-page site/app — and it returns a designed PDF report: a score out of 100, page-by-page
-findings with a concrete fix for each issue, annotated screenshots, and the full 25-point UI
-checklist (contrast, hierarchy, spacing, typography, touch targets, consistency) alongside the
+whole multi-page site/app — and it first asks what the business is, who it's for and what
+visitors should do. Then it returns a designed PDF report: a score out of 100, the site's
+structure and key user flows, one card per issue with its own marked screenshot and a concrete
+fix, and the full 25-point UI checklist (with an example screenshot under every failed rule) (contrast, hierarchy, spacing, typography, touch targets, consistency) alongside the
 four UX lenses (usability, accessibility, trust, conversion) with named psychology principles
 behind every finding.
 
@@ -25,6 +26,8 @@ it to install the skill.
 
 ## What it checks
 
+- **Structure** — the whole site's IA, navigation and sitemap, and the key user flows walked end
+  to end, each marked works / friction / breaks.
 - **UX** — information architecture, navigation, onboarding, forms, trust signals, conversion
   paths — framed in business impact and tied to named principles (Hick's Law, Fitts's Law,
   Jakob's Law, cognitive load, Von Restorff effect, social proof, loss aversion, recognition
@@ -39,8 +42,8 @@ Full detail in `references/ux-framework.md` and `references/ui-checklist.md`.
 - Screenshots and exported Figma frames work everywhere. For live Figma links, Claude needs the
   Figma connector. Website links need a Claude that can open web pages — if it can't, it asks
   for a screenshot instead of guessing.
-- For a multi-page site or app, it audits a representative set of pages/flows (not necessarily
-  every single one) and says in the report which ones were covered.
+- For a multi-page site or app, it maps the whole structure and walks the main flows, then
+  audits a representative set of pages in detail and says in the report which ones were covered.
 - Contrast is measured exactly when colour values are available (from code or Figma); from a
   screenshot alone, it's estimated.
 - Every issue comes with a concrete fix — this tool is meant to be genuinely useful for free.

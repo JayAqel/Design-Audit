@@ -36,6 +36,30 @@ into one issue that references both if they're really the same root problem.
    with the primary action, whether the page's content matches what brought the visitor there
    (ad, search intent).
 
+## Site structure, navigation & flows
+
+The site-wide pass (SKILL.md step 2). These findings usually land under Usability & Navigation
+or Conversion & Business Alignment, and they're often the highest-impact issues in the report.
+
+- **Labels:** nav items use the visitor's words, not internal or clever names ("Solutions" and
+  "Ecosystem" tell people less than "Services" and "Pricing"). Page titles match the nav label
+  that led there.
+- **Grouping and size:** related pages sit together; the top level is short (about 5–7 items on
+  desktop — Hick's Law); nothing important is hidden under a vague "More".
+- **Depth and findability:** the pages that matter to this business (pricing, services, booking,
+  contact) are reachable in two or three clicks from anywhere, and visible without hunting.
+- **No dead ends:** every page offers a next step; no orphan pages that nothing links to, no
+  duplicate pages competing for the same job, no broken links or empty "coming soon" pages.
+- **Consistency:** the same navigation, order and labels on every page, and the same structure
+  on desktop and mobile (the mobile menu isn't missing pages the desktop has).
+- **Wayfinding:** the current page is marked in the nav; deep sites have breadcrumbs; the logo
+  goes home; the footer works as a safety net (contact, key pages, legal).
+- **Search:** on content-heavy or e-commerce sites, search is visible and works.
+- **Flows:** count the steps from landing to the main goal; each step should obviously lead to
+  the next; forms ask only for what's needed; there's a clear confirmation at the end (peak-end
+  rule). Mark each flow **works**, **friction** (it gets there, but slower or more confusing than
+  it should) or **breaks** (a dead end, a missing step, or the goal can't be completed).
+
 **Out of scope:** don't flag animation or motion — loading transitions, scroll-triggered fades,
 hover/entrance timing. These are implementation/dev details that vary by device and connection
 and are easy to misread from a single capture; judge the page on its settled content, layout and

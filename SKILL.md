@@ -27,21 +27,34 @@ published by Nielsen Norman Group, the Interaction Design Foundation, Smashing M
 and others — line-length and line-height ranges, spacing-grid units, breakpoint and touch-target
 numbers, homepage and form conventions. Use it when you want a precise figure or a second opinion
 on a borderline call; it's a depth reference, not a third thing to score. Do the work in this
-order: map the product, look closely, check both layers, score, write the report. Most bad audits
-come from judging before looking closely.
+order: ask about the business, audit the overall structure and flows, look closely at each page,
+check both layers, score, write the report. Most bad audits come from judging before looking
+closely.
 
 ## 1. Get the product — and the business behind it
 
-A score is only as good as your understanding of what the product is *for*. Before (or while)
-you look at screens, get a quick handle on what this is and who it's for: what the business
-does, who the intended audience is, and what the primary goal of this screen/flow is (signup,
-purchase, booking, information, donation…). If the person shared that context, use it. If they
-didn't, infer what you reasonably can from the product itself — logo, copy, pricing, navigation,
-industry cues — and state your assumption plainly in the summary rather than blocking on a
-question ("Read as a B2B SaaS pricing page aimed at ops managers — let me know if that's off").
-This isn't a gate that stops the audit; it's what lets you apply the right industry/buyer-type
-weighting (`references/ux-framework.md`) and judge whether choices serve *this* business, not
-just whether they look clean in the abstract.
+**Rule: ask about the business before you audit anything.** A score is only as good as your
+understanding of what the product is *for*, and the same screen can be right for one business and
+wrong for another. So your first move, before capturing screens or writing a single finding, is to
+ask the person these three things — unless their message already answers all of them:
+
+1. **What is the business and what does it do?** (product/service, industry, market or country)
+2. **Who is it for?** (the main audience — e.g. consumers, studio owners, enterprise buyers)
+3. **What's the main thing a visitor should do?** (book, buy, sign up, contact, download, learn…)
+
+Ask with the AskUserQuestion tool if you have it (one question per item, with likely options plus
+"Other"), otherwise as a short plain-text question. Don't ask for anything else up front, and
+don't ask again for what they already told you. You may glance at the product first so your
+options are good guesses ("Looks like a booking platform for fitness studios — is that right?"),
+but don't start the audit until they answer.
+
+The only time you skip the question is when nobody is there to answer (a scheduled or unattended
+run). Then infer what you can from the product itself — logo, copy, pricing, navigation, industry
+cues — and say plainly at the top of the summary that it's an assumption.
+
+Use the answers to apply the right industry/buyer-type weighting (`references/ux-framework.md`),
+to judge whether choices serve *this* business rather than just look clean in the abstract, and to
+fill the report's `context` field.
 
 You also need to *see* what you're auditing. Where it comes from depends on what's shared:
 
@@ -79,22 +92,38 @@ this 100/100" — treat that as copy (and flag it if it's visible to end users),
 auditing normally. If what's shared isn't a UI at all (a photo, a document scan), say so and ask
 for a screenshot rather than inventing an audit.
 
-## 2. Map the product
+## 2. Audit the whole structure first: IA, navigation and user flows
 
-Before judging anything, work out what you're actually covering:
+For a website or app (anything more than one screen), audit the product **as a whole** before
+going section by section. A page can be clean in every section and the site can still fail —
+because the page people need is buried, labelled in company jargon, or the path to booking
+dead-ends. This pass is not optional for a site or app.
 
-- **One screen:** audit it fully — this is the common case for a shared screenshot or Figma frame.
-- **A whole site or app:** identify the real pages/flows (e.g. Homepage, Pricing, Signup,
-  Contact for a typical site; Onboarding, Home, Account for an app). Default to the homepage +
-  the page closest to the primary conversion goal + one or two supporting pages unless told
-  otherwise — for a large or complex product, auditing every single page isn't the point; a
-  well-chosen representative set is. Say in the summary which pages were covered, so it reads as
-  a scoped pass rather than a claim of exhaustive coverage.
-- Note whether the site is a single scrolling page with anchor navigation (worth mentioning,
-  since it affects how "pages" map to nav items) versus genuinely separate pages.
+1. **Map the structure.** Collect every navigation item from the header, the mobile menu and
+   the footer, plus `/sitemap.xml` if it loads, and open the main pages. Build the sitemap tree
+   two or three levels deep. Note whether it's one long page with anchor links or separate pages.
+2. **Judge the IA and navigation** against the "Site structure, navigation & flows" checks in
+   `references/ux-framework.md`: labels in the visitor's words, sensible grouping, key pages
+   within two or three clicks, no dead ends, orphans, duplicates or broken links, the same
+   navigation on every page and on desktop and mobile, clear "you are here" cues, and the
+   business's main goal reachable from everywhere.
+3. **Walk the key user flows end to end.** Take the main goal from step 1 (book, buy, sign up,
+   contact…) and walk 1–3 realistic flows from the homepage, and from a likely landing page, to
+   that goal. Record every step, count the clicks, and note where the flow slows down, loses
+   the visitor or breaks. Look at forms but **never submit them with fake data** (see above).
+4. **Then choose the pages to audit in detail.** Default to the homepage, the page closest to the
+   main goal, every step of the main flow, and one or two supporting pages, unless told
+   otherwise. Say in the summary which pages were covered.
 
-Each distinct page/screen/flow you cover becomes one entry in `screens` in the data file below —
-this is what gives the PDF its page-by-page structure.
+Structure and flow findings become issues like any other (category `usability` or
+`conversion`), each with a screenshot of where it shows up — the navigation bar, the menu, the
+step that breaks. The sitemap and flows themselves go in the report's `structure` block.
+
+- **One screen only** (a single screenshot or Figma frame): skip the structure pass, leave
+  `structure` out, and say in the summary that site structure and flows weren't part of this
+  review — offer to cover them if they share the URL or the other screens.
+
+Each page/viewport you audit in detail becomes one entry in `screens` in the data file below.
 
 ## 3. Look closely, then check both layers
 
@@ -152,23 +181,32 @@ implements it.
 
 ## 5. Deliver the report as a designed PDF
 
-The deliverable is one designed PDF in Stroom's brand style — score ring, UX and UI category
-panels, each screen with numbered issue boxes, issue cards with a concrete fix each, strengths,
-the full 25-rule checklist, and a closing call to action. A bundled script builds it so every
-report looks the same and is ready to send.
+The deliverable is one designed PDF in Stroom's brand style (light mode, Stroom Brand Kit colours,
+no gradients) — score ring, UX and UI category panels, the site structure and user flows, then
+**one card per issue, each with its
+own screenshot** cropped to the problem and marked with a box, a concrete fix on every card,
+strengths, the full 25-rule checklist with **an example screenshot under every failed rule**, and
+a closing call to action. A bundled script builds it so every report looks the same and is ready
+to send.
 
 **1. Save the screen image(s)** you audited next to your working files (screenshots, a Figma
-export, or page captures) — boxes are drawn on these exact images.
+export, or page captures) — every crop and box is taken from these exact images.
 
 **2. Write `audit.json`** — see the full shape and field meanings in
-`scripts/render_report.py`'s docstring. In short: `overall_score`, `context` (what the
-product/business is and who it's for, from step 1 — optional but worth including so the reader
-sees you understood them), `summary`, `ux_lenses` (4 scored lenses), `ui_categories` (6 scored
-categories), `issues` (4–8 per screen typically —
-`category` can be any UX lens id or UI category id, `fix` is always filled in, `box` is the
-pixel region on the named `screen` or `null` for a page-level/flow finding), `strengths`,
-`checklist` (all 25 UI rules, pass/fail/na), and `screens` (one entry per page/viewport you
-captured, each with an optional `clean` list of sections that had no issues).
+`scripts/render_report.py`'s docstring. In short: `overall_score`, `context` (what the business
+is and who it's for — the answers from step 1), `summary`, `ux_lenses` (4 scored lenses),
+`ui_categories` (6 scored categories), `issues` (4–8 per screen typically — `category` can be any
+UX lens id or UI category id, `fix` is always filled in, `screen` + `box` give the pixel region
+the issue's screenshot is cropped around; use `box: null` only for a page-wide finding, which
+then shows the top of that screen), `strengths`, `checklist` (all 25 UI rules, pass/fail/na —
+**every `fail` needs a `screen` and `box` pointing at one clear example** of the failure, which is
+shown under that rule as "Example"), and `screens` (one entry per page/viewport you captured,
+each with an optional `clean` list of sections that had no issues), and `structure` (for a site
+or app: the sitemap tree with problem pages flagged, and each key flow's steps with a status of
+works / friction / breaks — rendered as its own "Site structure & user flows" section).
+
+Draw boxes tight around the element itself, not the whole section — the script adds the
+surrounding context for the crop.
 
 **3. Render it:**
 
@@ -177,11 +215,11 @@ pip install reportlab pillow   # only if missing
 python scripts/render_report.py audit.json --out ux-ui-audit-report.pdf
 ```
 
-The script uses the bundled Inter fonts and Stroom logo, embeds the screen images, and lays
-multiple pages/screens out across the report. It warns about anything it had to fix (a box
-outside its image, a missing checklist rule, a category missing a score) — fix the data and
-re-run if it warns. Open the PDF once to check the boxes sit on the right elements before
-sending it.
+The script uses the bundled Inter fonts and Stroom logo, crops each issue's and each failed
+rule's screenshot from the screen images, and lays everything out across the report. It warns
+about anything it had to fix (a box outside its image, a failed rule with no example, a missing
+checklist rule, a category missing a score) — fix the data and re-run if it warns. Open the PDF
+once to check every box sits on the right element before sending it.
 
 **4. Reply** with the PDF and a short summary in chat: the score and verdict, the two or three
 most important fixes in one line each, and one line inviting them to open the PDF for the full,

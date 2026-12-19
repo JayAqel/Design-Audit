@@ -3,7 +3,7 @@
   "audited": "example.com — Homepage (desktop + mobile)",
   "date": "19 Dec 2026",
   "overall_score": 61,
-  "context": "A UAE-based SaaS booking platform for independent fitness studios; audience is studio owners (not end consumers), primary goal is completing studio setup and taking a first booking.",
+  "context": "A UAE-based booking platform for independent fitness studios. Audience: studio owners (not end consumers). Main goal: start a free trial and set up the studio.",
   "summary": "Clear brand presence and a readable hero, but the primary CTA is low-contrast on both viewports and the mobile menu icon is too small to tap reliably.",
   "ux_lenses": [
     {
@@ -67,7 +67,7 @@
       "element": "The light grey 'Get Started' label on the light grey button in the hero, both viewports",
       "problem": "Button label and button fill are nearly the same light grey, so the text is barely visible against its own background.",
       "why": "Fails WCAG 2.2 AA 1.4.3 (needs 4.5:1 for body-size text); Google's research shows users form opinions about a digital product in 50 milliseconds — an illegible primary action undermines that first impression immediately.",
-      "fix": "Use white or near-black text on a solid brand-color fill (e.g. #FFFFFF on your brand green), confirmed at 4.5:1 or better.",
+      "fix": "Use white or near-black text on a solid brand-color fill (e.g. #FFFFFF on your brand colour), confirmed at 4.5:1 or better.",
       "screen": 0,
       "box": [
         60,
@@ -113,10 +113,10 @@
       "fix": "Group secondary items (Blog, Careers) under a single 'Company' or 'More' menu, leaving 4–5 primary items visible.",
       "screen": 0,
       "box": [
-        40,
-        15,
-        1000,
-        55
+        36,
+        20,
+        322,
+        42
       ]
     }
   ],
@@ -135,7 +135,14 @@
       "id": "C1",
       "rule": "Body text contrast ≥ 4.5:1",
       "result": "fail",
-      "note": "CTA label fails; body copy elsewhere passes"
+      "note": "CTA label fails; body copy elsewhere passes",
+      "screen": 0,
+      "box": [
+        60,
+        300,
+        221,
+        341
+      ]
     },
     {
       "id": "C2",
@@ -146,7 +153,14 @@
       "id": "C3",
       "rule": "UI components and graphics ≥ 3:1",
       "result": "fail",
-      "note": "Button border/fill too close to background"
+      "note": "Button border/fill too close to background",
+      "screen": 0,
+      "box": [
+        60,
+        300,
+        221,
+        341
+      ]
     },
     {
       "id": "C4",
@@ -161,12 +175,26 @@
     {
       "id": "H1",
       "rule": "One clear primary action",
-      "result": "fail"
+      "result": "fail",
+      "screen": 0,
+      "box": [
+        60,
+        300,
+        221,
+        341
+      ]
     },
     {
       "id": "H2",
       "rule": "The most important thing stands out most",
-      "result": "fail"
+      "result": "fail",
+      "screen": 1,
+      "box": [
+        16,
+        220,
+        141,
+        251
+      ]
     },
     {
       "id": "H3",
@@ -222,13 +250,27 @@
       "id": "P1",
       "rule": "Targets are at least 44×44pt / 48×48dp",
       "result": "fail",
-      "note": "Mobile menu icon"
+      "note": "Mobile menu icon",
+      "screen": 1,
+      "box": [
+        340,
+        15,
+        371,
+        46
+      ]
     },
     {
       "id": "P2",
       "rule": "Nothing is below the WCAG 2.2 minimum of 24×24px",
       "result": "fail",
-      "note": "Mobile menu icon"
+      "note": "Mobile menu icon",
+      "screen": 1,
+      "box": [
+        340,
+        15,
+        371,
+        46
+      ]
     },
     {
       "id": "P3",
@@ -274,5 +316,77 @@
       "image": "homepage-mobile.png",
       "clean": []
     }
-  ]
+  ],
+  "structure": {
+    "summary": "Seven top-level items at equal weight and no visible path to the free trial outside the hero. The trial flow works, but asks for card details before the visitor has seen the product.",
+    "sitemap": [
+      {
+        "label": "Home",
+        "level": 0
+      },
+      {
+        "label": "About",
+        "level": 1
+      },
+      {
+        "label": "Services",
+        "level": 1,
+        "note": "overlaps with Pricing; both describe the plans",
+        "flag": true
+      },
+      {
+        "label": "Pricing",
+        "level": 1
+      },
+      {
+        "label": "Plan comparison",
+        "level": 2
+      },
+      {
+        "label": "Blog",
+        "level": 1
+      },
+      {
+        "label": "Careers",
+        "level": 1,
+        "note": "not for studio owners; move to the footer",
+        "flag": true
+      },
+      {
+        "label": "Contact",
+        "level": 1
+      },
+      {
+        "label": "Sign up (free trial)",
+        "level": 1,
+        "note": "only reachable from the hero button, not the nav",
+        "flag": true
+      }
+    ],
+    "flows": [
+      {
+        "name": "Start a free trial from the homepage",
+        "steps": [
+          "Homepage",
+          "Hero 'Get Started'",
+          "Sign-up form",
+          "Card details",
+          "Studio setup"
+        ],
+        "status": "friction",
+        "note": "Card details come before the visitor sees the product, and the hero button is hard to see, so many visitors never start."
+      },
+      {
+        "name": "Compare plans, then sign up",
+        "steps": [
+          "Homepage",
+          "Pricing",
+          "Contact",
+          "Sales call"
+        ],
+        "status": "breaks",
+        "note": "Pricing has no sign-up button, so a visitor ready to start is pushed into a sales call instead."
+      }
+    ]
+  }
 }
