@@ -8,10 +8,6 @@ fix, and the full 25-point UI checklist (with an example screenshot under every 
 four UX lenses (usability, accessibility, trust, conversion) with named psychology principles
 behind every finding.
 
-This is the combined, product-wide successor to [stroom-ui-audit](../stroom-ui-audit) — same
-designed-PDF approach, extended to cover whole sites and apps (not just one screen) and to weigh
-business impact and UX psychology alongside pixel-level UI correctness.
-
 ## Install in 3 steps
 
 1. **Turn on code execution.** In Claude, open Settings → Capabilities and switch on "Code
