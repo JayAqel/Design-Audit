@@ -3,20 +3,61 @@
   "audited": "example.com — Homepage (desktop + mobile)",
   "date": "19 Dec 2026",
   "overall_score": 61,
+  "context": "A UAE-based SaaS booking platform for independent fitness studios; audience is studio owners (not end consumers), primary goal is completing studio setup and taking a first booking.",
   "summary": "Clear brand presence and a readable hero, but the primary CTA is low-contrast on both viewports and the mobile menu icon is too small to tap reliably.",
   "ux_lenses": [
-    {"id": "usability", "score": 64, "note": "Nav is familiar but the primary action isn't obvious."},
-    {"id": "accessibility", "score": 52, "note": "CTA contrast and tap target size both fall short."},
-    {"id": "trust", "score": 70, "note": "Clean, professional layout with no broken elements."},
-    {"id": "conversion", "score": 58, "note": "The one action that matters is the hardest thing to notice."}
+    {
+      "id": "usability",
+      "score": 64,
+      "note": "Nav is familiar but the primary action isn't obvious."
+    },
+    {
+      "id": "accessibility",
+      "score": 52,
+      "note": "CTA contrast and tap target size both fall short."
+    },
+    {
+      "id": "trust",
+      "score": 70,
+      "note": "Clean, professional layout with no broken elements."
+    },
+    {
+      "id": "conversion",
+      "score": 58,
+      "note": "The one action that matters is the hardest thing to notice."
+    }
   ],
   "ui_categories": [
-    {"id": "contrast", "score": 45, "note": "CTA text fails WCAG AA on both viewports."},
-    {"id": "hierarchy", "score": 60, "note": "Hero headline reads first, but the CTA doesn't follow."},
-    {"id": "spacing", "score": 75, "note": "Consistent 8pt-ish rhythm across sections."},
-    {"id": "typography", "score": 72, "note": "Body sizes are reasonable; scale is a little flat."},
-    {"id": "touch_targets", "score": 48, "note": "Mobile menu icon measures well under 44pt."},
-    {"id": "consistency", "score": 68, "note": "One button style throughout, which helps."}
+    {
+      "id": "contrast",
+      "score": 45,
+      "note": "CTA text fails WCAG AA on both viewports."
+    },
+    {
+      "id": "hierarchy",
+      "score": 60,
+      "note": "Hero headline reads first, but the CTA doesn't follow."
+    },
+    {
+      "id": "spacing",
+      "score": 75,
+      "note": "Consistent 8pt-ish rhythm across sections."
+    },
+    {
+      "id": "typography",
+      "score": 72,
+      "note": "Body sizes are reasonable; scale is a little flat."
+    },
+    {
+      "id": "touch_targets",
+      "score": 48,
+      "note": "Mobile menu icon measures well under 44pt."
+    },
+    {
+      "id": "consistency",
+      "score": 68,
+      "note": "One button style throughout, which helps."
+    }
   ],
   "issues": [
     {
@@ -28,7 +69,12 @@
       "why": "Fails WCAG 2.2 AA 1.4.3 (needs 4.5:1 for body-size text); Google's research shows users form opinions about a digital product in 50 milliseconds — an illegible primary action undermines that first impression immediately.",
       "fix": "Use white or near-black text on a solid brand-color fill (e.g. #FFFFFF on your brand green), confirmed at 4.5:1 or better.",
       "screen": 0,
-      "box": [60, 300, 220, 340]
+      "box": [
+        60,
+        300,
+        220,
+        340
+      ]
     },
     {
       "title": "Mobile menu icon is too small to tap reliably",
@@ -39,7 +85,12 @@
       "why": "Small targets cause mis-taps, especially for people with larger fingers, tremors, or using the phone one-handed on the move.",
       "fix": "Keep the icon's visible size if you like it, but expand the tappable hit area to at least 44×44pt centered on the icon.",
       "screen": 1,
-      "box": [340, 15, 370, 45]
+      "box": [
+        340,
+        15,
+        370,
+        45
+      ]
     },
     {
       "title": "No single clear primary action",
@@ -61,42 +112,167 @@
       "why": "Jakob's Law / Hick's Law: visitors expect a short, familiar primary nav; seven equally-weighted items asks them to scan more than they should have to on a first visit.",
       "fix": "Group secondary items (Blog, Careers) under a single 'Company' or 'More' menu, leaving 4–5 primary items visible.",
       "screen": 0,
-      "box": [40, 15, 1000, 55]
+      "box": [
+        40,
+        15,
+        1000,
+        55
+      ]
     }
   ],
   "strengths": [
-    {"title": "Consistent component style", "detail": "One button shape and one card style used throughout — nothing looks improvised."},
-    {"title": "No broken or placeholder content", "detail": "Everything on the page reads as finished and intentional, which supports trust."}
+    {
+      "title": "Consistent component style",
+      "detail": "One button shape and one card style used throughout — nothing looks improvised."
+    },
+    {
+      "title": "No broken or placeholder content",
+      "detail": "Everything on the page reads as finished and intentional, which supports trust."
+    }
   ],
   "checklist": [
-    {"id": "C1", "rule": "Body text contrast ≥ 4.5:1", "result": "fail", "note": "CTA label fails; body copy elsewhere passes"},
-    {"id": "C2", "rule": "Large text contrast ≥ 3:1", "result": "pass"},
-    {"id": "C3", "rule": "UI components and graphics ≥ 3:1", "result": "fail", "note": "Button border/fill too close to background"},
-    {"id": "C4", "rule": "Colour isn't the only signal", "result": "na"},
-    {"id": "C5", "rule": "Text over images is readable", "result": "pass"},
-    {"id": "H1", "rule": "One clear primary action", "result": "fail"},
-    {"id": "H2", "rule": "The most important thing stands out most", "result": "fail"},
-    {"id": "H3", "rule": "Clear heading structure", "result": "pass"},
-    {"id": "H4", "rule": "Emphasis is used sparingly", "result": "pass"},
-    {"id": "S1", "rule": "Gaps come from one scale (4/8/16/24/32)", "result": "pass"},
-    {"id": "S2", "rule": "Law of Proximity: labels sit closest to their own field", "result": "na"},
-    {"id": "S3", "rule": "Elements align to shared edges", "result": "pass"},
-    {"id": "S4", "rule": "Consistent outer margins and breathing room", "result": "pass"},
-    {"id": "T1", "rule": "Body text is big enough", "result": "pass"},
-    {"id": "T2", "rule": "A clear type scale with few sizes and typefaces", "result": "pass"},
-    {"id": "T3", "rule": "Line length about 45–75 characters", "result": "na"},
-    {"id": "T4", "rule": "Comfortable line height and alignment", "result": "pass"},
-    {"id": "P1", "rule": "Targets are at least 44×44pt / 48×48dp", "result": "fail", "note": "Mobile menu icon"},
-    {"id": "P2", "rule": "Nothing is below the WCAG 2.2 minimum of 24×24px", "result": "fail", "note": "Mobile menu icon"},
-    {"id": "P3", "rule": "Enough space between targets", "result": "pass"},
-    {"id": "P4", "rule": "Key actions are easy to reach", "result": "na"},
-    {"id": "K1", "rule": "Components are consistent", "result": "pass"},
-    {"id": "K2", "rule": "Labels say what happens", "result": "pass"},
-    {"id": "K3", "rule": "Familiar conventions (Jakob's Law)", "result": "pass"},
-    {"id": "K4", "rule": "States and errors are clear", "result": "na"}
+    {
+      "id": "C1",
+      "rule": "Body text contrast ≥ 4.5:1",
+      "result": "fail",
+      "note": "CTA label fails; body copy elsewhere passes"
+    },
+    {
+      "id": "C2",
+      "rule": "Large text contrast ≥ 3:1",
+      "result": "pass"
+    },
+    {
+      "id": "C3",
+      "rule": "UI components and graphics ≥ 3:1",
+      "result": "fail",
+      "note": "Button border/fill too close to background"
+    },
+    {
+      "id": "C4",
+      "rule": "Colour isn't the only signal",
+      "result": "na"
+    },
+    {
+      "id": "C5",
+      "rule": "Text over images is readable",
+      "result": "pass"
+    },
+    {
+      "id": "H1",
+      "rule": "One clear primary action",
+      "result": "fail"
+    },
+    {
+      "id": "H2",
+      "rule": "The most important thing stands out most",
+      "result": "fail"
+    },
+    {
+      "id": "H3",
+      "rule": "Clear heading structure",
+      "result": "pass"
+    },
+    {
+      "id": "H4",
+      "rule": "Emphasis is used sparingly",
+      "result": "pass"
+    },
+    {
+      "id": "S1",
+      "rule": "Gaps come from one scale (4/8/16/24/32)",
+      "result": "pass"
+    },
+    {
+      "id": "S2",
+      "rule": "Law of Proximity: labels sit closest to their own field",
+      "result": "na"
+    },
+    {
+      "id": "S3",
+      "rule": "Elements align to shared edges",
+      "result": "pass"
+    },
+    {
+      "id": "S4",
+      "rule": "Consistent outer margins and breathing room",
+      "result": "pass"
+    },
+    {
+      "id": "T1",
+      "rule": "Body text is big enough",
+      "result": "pass"
+    },
+    {
+      "id": "T2",
+      "rule": "A clear type scale with few sizes and typefaces",
+      "result": "pass"
+    },
+    {
+      "id": "T3",
+      "rule": "Line length about 45–75 characters",
+      "result": "na"
+    },
+    {
+      "id": "T4",
+      "rule": "Comfortable line height and alignment",
+      "result": "pass"
+    },
+    {
+      "id": "P1",
+      "rule": "Targets are at least 44×44pt / 48×48dp",
+      "result": "fail",
+      "note": "Mobile menu icon"
+    },
+    {
+      "id": "P2",
+      "rule": "Nothing is below the WCAG 2.2 minimum of 24×24px",
+      "result": "fail",
+      "note": "Mobile menu icon"
+    },
+    {
+      "id": "P3",
+      "rule": "Enough space between targets",
+      "result": "pass"
+    },
+    {
+      "id": "P4",
+      "rule": "Key actions are easy to reach",
+      "result": "na"
+    },
+    {
+      "id": "K1",
+      "rule": "Components are consistent",
+      "result": "pass"
+    },
+    {
+      "id": "K2",
+      "rule": "Labels say what happens",
+      "result": "pass"
+    },
+    {
+      "id": "K3",
+      "rule": "Familiar conventions (Jakob's Law)",
+      "result": "pass"
+    },
+    {
+      "id": "K4",
+      "rule": "States and errors are clear",
+      "result": "na"
+    }
   ],
   "screens": [
-    {"label": "Homepage · Desktop", "image": "homepage-desktop.png", "clean": ["Footer"]},
-    {"label": "Homepage · Mobile", "image": "homepage-mobile.png", "clean": []}
+    {
+      "label": "Homepage · Desktop",
+      "image": "homepage-desktop.png",
+      "clean": [
+        "Footer"
+      ]
+    },
+    {
+      "label": "Homepage · Mobile",
+      "image": "homepage-mobile.png",
+      "clean": []
+    }
   ]
 }

@@ -13,6 +13,7 @@ audit.json:
   "audited": "example.com — Homepage, Pricing, Signup, Contact (desktop + mobile)",
   "date": "13 Oct 2026",                                   # optional
   "overall_score": 68,
+  "context": "What the business/product is and who it's for, in a line.",  # optional
   "summary": "Two sentences: biggest strength, biggest opportunity.",
   "ux_lenses": [{"id": "usability", "score": 70, "note": "One line."}, ...],      # all four ids
   "ui_categories": [{"id": "contrast", "score": 55, "note": "One line."}, ...],   # all six ids
@@ -51,23 +52,39 @@ except ImportError as e:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.normpath(os.path.join(HERE, "..", "assets"))
 
-# ---------- Stroom design tokens, from the official brand guidelines (Brand Black / Brand Green) ----------
-BG = HexColor("#141414")      # Brand Black — background primary
-PANEL = HexColor("#1E1E1E")   # Card Dark — background secondary
-SUBTLE = HexColor("#252525")  # Section Dark — background tertiary
-INSET = HexColor("#141414")   # reuse Brand Black for the deepest inset surfaces
-FG = HexColor("#FFFFFF")      # White — text & contrast
-MUTED = HexColor("#A0A0A0")   # Mid Gray — text secondary
-LINE = HexColor("#2E2E2E")    # Line Dark — borders & dividers
-BRAND = HexColor("#008015")   # Brand Green — primary accent (fills, rings, bullets)
-BRAND_DARK = HexColor("#006B11")  # Green Dark — secondary accent
-# Brand Green itself is only 3.6:1 on Brand Black (large text/UI components, not body text —
-# see WCAG 1.4.3), so small accent text/labels use this lighter tint of the same hue instead.
-BRAND_INK = HexColor("#4CA65B")
-BRAND_SOFT = HexColor("#112514")  # ~16% Brand Green over Brand Black, for soft pills/badges
-HIGH, HIGH_BG = HexColor("#F87171"), HexColor("#3B2222")
-MED, MED_BG = HexColor("#FBBF24"), HexColor("#3A311A")
-LOW, LOW_BG = HexColor("#A0A0A0"), HexColor("#2C2C2B")
+# ---------- Stroom design tokens, from the current Stroom Brand Kit (04-Colours) ----------
+# Ground is Dark Grey (#262626) — the brand's defined dark ground; the guidelines are explicit
+# that it's never pure black. Stroom Blue is the brand's lead colour, but it's a deep, saturated
+# blue meant to sit as a solid fill with white text on it (buttons, billboards) — on its own it's
+# far too dark to read as a mark against a dark ground (1.6:1), so a lighter tint of the same hue
+# does that job instead (BRAND_INK, 6.1:1 on Dark Grey — WCAG AA for body text).
+BG = HexColor("#262626")       # Dark Grey — ground
+PANEL = HexColor("#2F2F2F")    # card surface (derived: ~4% Paper over Dark Grey)
+SUBTLE = HexColor("#373737")   # section surface (derived: ~8% Paper over Dark Grey)
+INSET = HexColor("#1C1C1C")    # recessed surface (derived, a touch darker than ground)
+FG = HexColor("#FFFFFF")       # Paper — primary text on dark grounds
+MUTED = HexColor("#A0A0A0")    # secondary text (derived neutral; not itself a brand swatch)
+LINE = HexColor("#444444")     # hairline borders (derived: ~14% Paper over Dark Grey)
+
+BRAND = HexColor("#1500E8")        # Stroom Blue — lead colour; solid panel/button fills, white text on top
+BRAND_DARK = HexColor("#0A0074")   # Stroom Blue, darkened — CTA gradient depth (derived)
+BRAND_INK = HexColor("#A199F6")    # Stroom Blue tint — the visible accent on dark surfaces: rings,
+                                    # bars, badges, borders, fix labels (6.1:1 on Dark Grey)
+BRAND_SOFT = HexColor("#242141")   # ~14% Stroom Blue over Dark Grey, for soft pills/badges
+
+# Alerts-only Red is a brand swatch, but at 3.4:1 it's too dark for small label text on a tinted
+# background, so a lighter tint of the same hue is used for text while the swatch itself still
+# does the background/graphical work (same pattern as BRAND/BRAND_INK above).
+_RED = HexColor("#FF2A1F")         # Alerts only (brand swatch)
+_RED_TEXT = HexColor("#FF7F79")    # lighter Red tint, for text on a Red-tinted background
+_YELLOW = HexColor("#E8D600")      # "Why like this?" series (brand swatch) — bright enough as-is
+INK = HexColor("#111111")          # Text and shapes (brand swatch) — dark text on bright swatches
+# Cyan (#00CFFF), Orange (#FFAB00) and Green (#00E85C, "modules only") are the kit's remaining
+# swatches; this report doesn't need them as status colours, so they aren't used here.
+
+HIGH, HIGH_BG = _RED_TEXT, HexColor("#4D2725")   # derived: ~18% Red over Dark Grey
+MED, MED_BG = _YELLOW, HexColor("#49461F")        # derived: ~18% Yellow over Dark Grey
+LOW, LOW_BG = MUTED, HexColor("#2C2C2B")
 
 UX_CATS = [("usability", "Usability & Navigation"), ("accessibility", "Accessibility & Inclusivity"),
            ("trust", "Trust & Credibility"), ("conversion", "Conversion & Alignment")]
@@ -206,7 +223,7 @@ class ScoreRing(Flowable):
         c.setLineWidth(8)
         c.setStrokeColor(Color(1, 1, 1, alpha=0.1))
         c.circle(cx, cy, r, stroke=1, fill=0)
-        c.setStrokeColor(BRAND)
+        c.setStrokeColor(BRAND_INK)
         c.setLineCap(1)
         if self.score > 0:
             c.arc(cx - r, cy - r, cx + r, cy + r, startAng=90, extent=-3.6 * self.score)
@@ -255,7 +272,7 @@ class CategoryGrid(Flowable):
                 c.drawRightString(x + self.col_w, y - 9, str(cat["score"]))
                 round_rect(c, x, y - 19, self.col_w, 5, 2.5, INSET)
                 if cat["score"]:
-                    round_rect(c, x, y - 19, max(5, self.col_w * cat["score"] / 100), 5, 2.5, BRAND)
+                    round_rect(c, x, y - 19, max(5, self.col_w * cat["score"] / 100), 5, 2.5, BRAND_INK)
                 if note:
                     nh = para_height(note, self.col_w)
                     note.drawOn(c, x, y - 25 - nh)
@@ -306,7 +323,7 @@ class ScreenSlice(Flowable):
             bx, bw = GUTTER + x1 * self.scale, (x2 - x1) * self.scale
             by_top, by_bot = self.to_page_y(sy1), self.to_page_y(sy2)
             c.saveState()
-            c.setFillColor(Color(0.51, 0.73, 0.18, alpha=0.12))
+            c.setFillColor(Color(0.631, 0.600, 0.965, alpha=0.12))
             c.setStrokeColor(BRAND_INK)
             c.setLineWidth(1.6)
             c.roundRect(bx, by_bot, bw, by_top - by_bot, 4, stroke=1, fill=1)
@@ -331,7 +348,7 @@ class ScreenSlice(Flowable):
             c.setLineWidth(0.9)
             c.line(cx - 9 if right else cx + 9, y, edge_x, target_y)
             c.restoreState()
-            c.setFillColor(BRAND)
+            c.setFillColor(BRAND_INK)
             c.circle(cx, y, 9, stroke=0, fill=1)
             c.setFillColor(BG)
             c.setFont("Inter-Bold", 8.5)
@@ -356,7 +373,7 @@ class IssueKey(Flowable):
         c = self.canv
         y = self.h
         for (n, _), p, h in zip(self.items, self.paras, self.hs):
-            c.setFillColor(BRAND)
+            c.setFillColor(BRAND_INK)
             c.circle(9, y - 8, 9, stroke=0, fill=1)
             c.setFillColor(BG)
             c.setFont("Inter-Bold", 8.5)
@@ -440,7 +457,7 @@ class IssueCard(Flowable):
         c = self.canv
         round_rect(c, 0, 0, self.width, self.h, 14, PANEL)
         top = self.h - 14
-        c.setFillColor(BRAND)
+        c.setFillColor(BRAND_INK)
         c.circle(14 + 11, top - 11, 11, stroke=0, fill=1)
         c.setFillColor(BG)
         c.setFont("Inter-Bold", 10)
@@ -524,7 +541,7 @@ class CTA(Flowable):
         c.setFillColor(BRAND_DARK)
         c.rect(0, 0, self.aw, self.h, stroke=0, fill=1)
         c.radialGradient(self.aw, self.h, self.aw * 0.6, [BRAND, BRAND_DARK], extend=False)
-        c.radialGradient(0, 0, self.aw * 0.4, [HexColor("#00590E"), BRAND_DARK], extend=False)
+        c.radialGradient(0, 0, self.aw * 0.4, [HexColor("#050048"), BRAND_DARK], extend=False)
         c.restoreState()
         y = self.h - 24
         c.setFillColor(white)
@@ -535,7 +552,7 @@ class CTA(Flowable):
         y -= self.ph + 16
         x = 24
         for text, url, fill, color in (("Book Stroom Studio  ↗", "https://stroomstudio.com", white, BG),
-                                       ("Follow @stroomstudio", "https://instagram.com/stroomstudio", Color(1, 1, 1, alpha=0.16), white)):
+                                       ("Follow @stroomstudios", "https://instagram.com/stroomstudios", Color(1, 1, 1, alpha=0.16), white)):
             w = pdfmetrics.stringWidth(text, "Inter-SemiBold", 9.5) + 28
             round_rect(c, x, y - 30, w, 30, 15, fill)
             c.setFillColor(color)
@@ -561,6 +578,7 @@ def prepare(report, base_dir):
     w = []
     d = dict(report)
     d["overall_score"] = clamp(report.get("overall_score"), w, "overall_score")
+    d["context"] = report.get("context", "")
 
     def read_cats(key, spec, label):
         cats = {c.get("id"): c for c in report.get(key, [])}
@@ -651,6 +669,8 @@ def build(d, out_path):
     story += [Paragraph("UX/UI audit report", style(26, "Inter-Bold", leading=30)), Spacer(1, 4)]
     if d.get("audited"):
         story += [Paragraph("Audited: " + clean(d["audited"]), S_MUTED)]
+    if d.get("context"):
+        story += [Paragraph("About this product: " + clean(d["context"]), S_MUTED)]
     story += [Spacer(1, 16), Panel([(ScoreRing(d["overall_score"], d.get("summary", "")), 0)], pad=18), Spacer(1, 12),
               Panel([(Paragraph("Experience (UX)", S_H2), 12), (CategoryGrid(d["ux_lenses"]), 0)], pad=18), Spacer(1, 12),
               Panel([(Paragraph("Interface (UI)", S_H2), 12), (CategoryGrid(d["ui_categories"]), 0)], pad=18), Spacer(1, 18)]
@@ -670,7 +690,7 @@ def build(d, out_path):
 
     tally = {k: sum(1 for r in d["checklist"] if r["result"] == k) for k in RESULT}
     story += [Paragraph("The full UI checklist · 25 rules", style(15, "Inter-SemiBold", leading=19, keepWithNext=1, spaceAfter=4)),
-              Paragraph(f"<font color='#4CA65B'>{tally['pass']} passed</font>  ·  <font color='#F87171'>{tally['fail']} failed</font>  ·  "
+              Paragraph(f"<font color='#A199F6'>{tally['pass']} passed</font>  ·  <font color='#FF7F79'>{tally['fail']} failed</font>  ·  "
                         f"<font color='#A0A0A0'>{tally['na']} can't tell</font>", style(9, "Inter-SemiBold", keepWithNext=1, spaceAfter=8))]
     for prefix, title in GROUPS:
         rows = [r for r in d["checklist"] if str(r.get("id", "")).startswith(prefix)]

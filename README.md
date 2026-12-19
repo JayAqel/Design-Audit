@@ -49,4 +49,4 @@ Full detail in `references/ux-framework.md` and `references/ui-checklist.md`.
 
 ---
 
-Made by Stroom Studio · [stroomstudio.com](https://stroomstudio.com) · [@stroomstudio](https://instagram.com/stroomstudio)
+Made by Stroom Studio · [stroomstudio.com](https://stroomstudio.com) · [@stroomstudios](https://instagram.com/stroomstudios)
